@@ -396,6 +396,14 @@
         {
           "title": "Solve both question sets",
           "done": false
+        },
+        {
+          "title": "C++: simulate Monty Hall (switch vs stay)",
+          "done": false
+        },
+        {
+          "title": "C++: simulate the hat problem (derangements)",
+          "done": false
         }
       ],
       "questions": [
@@ -457,6 +465,20 @@
             {
               "title": "Original sheet (PDF)",
               "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03_pset.pdf"
+            }
+          ]
+        },
+        {
+          "title": "C++ simulations",
+          "links": [],
+          "questions": [
+            {
+              "q": "Monty Hall: run 1,000,000 games with a random car door and a random first pick. The host opens a goat door you did not pick. How often does switching win, and how often does staying win?",
+              "a": "Switching about 0.667, staying about 0.333. Check: switching wins exactly when the first pick was wrong."
+            },
+            {
+              "q": "Hats: shuffle 0 to n−1 (std::shuffle) and count the runs where no number is in its own position. Try n = 4 and n = 10, with 1,000,000 runs each.",
+              "a": "About 0.375 for n = 4 and 0.368 for n = 10, close to 1/e."
             }
           ]
         }
