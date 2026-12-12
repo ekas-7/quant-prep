@@ -32,6 +32,29 @@ Pick the line that fits the role.
 - **Trader:** Applied Mathematics, Discrete Mathematics, Numerical Methods, Design and Analysis of Algorithms.
 - **Developer:** Design and Analysis of Algorithms, Data Structures, Computer System Architecture, Database Management Systems.
 
+## Experience
+
+**SDE 1, Increff** (June 2026 to present, Bengaluru)
+- Backend and UI for warehouse picking
+- A messaging library that works across brokers
+- Event streaming into Kafka
+
+**SDE intern, Increff** (January to June 2026)
+- Reporting and analytics on ClickHouse
+- The first express picking APIs
+- An MCP server for querying warehouse data
+
+**Software engineering intern, Microsoft** (June to August 2025)
+- AI workflows to detect memory leaks and generate unit tests
+
+**Software engineering intern, Prava** (August to September 2025)
+- APIs and a Shopify extension for payments made by AI agents
+
+## Projects
+- [FrierenDB](https://github.com/ekas-7/FrierenDB): embedded database engine in Java with a natural-language SQL agent
+- [AnaSy](https://github.com/AnaSyLabs/AnaSy): event-driven analytics sync with Kafka, ClickHouse and DuckDB
+- Odyssey: verifiable real-world AI training data; 2nd place, 0G Physical AI track, ETHGlobal Mumbai 2026
+
 ## Gaps to close
 - [ ] Probability: no course with this title on the transcript. Current topic list covers it.
 - [ ] Statistics and regression: no course with this title.
@@ -40,5 +63,3 @@ Pick the line that fits the role.
 
 ## To fill in
 - CGPA (from the marksheet)
-- Internship company, role and what was done
-- Project titles and results
