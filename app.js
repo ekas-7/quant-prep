@@ -65,6 +65,10 @@ function noteViewer(path) {
   return (viewers[path] = box);
 }
 
+// Kept between redraws so ticking a box does not close an opened answer.
+const answers = {};
+const answer = (id, text) => (answers[id] ??= el("details", {}, el("summary", { textContent: "Show answer" }), el("p", { textContent: text })));
+
 let data;
 function render() {
   const done = data.topics.filter((t) => isDone(t.id, t.done)).length;
@@ -80,6 +84,10 @@ function render() {
       el("ul", {}, ...d.resources.map((r) => el("li", {}, link(r.title, r.url), ` · ${r.type}${r.paid ? ", paid" : ""}`))),
       el("p", { className: "eyebrow", textContent: "To do" }),
       el("ul", { className: "check" }, ...d.tasks.map((t, i) => tickRow(`d${d.day}-${i}`, t.title, t.done))),
+      ...(d.questions ? [
+        el("p", { className: "eyebrow", textContent: "Practice questions" }),
+        el("ol", {}, ...d.questions.map((x, i) => el("li", { className: "q" }, x.q, answer(`d${d.day}-q${i}`, x.a)))),
+      ] : []),
       el("p", { className: "eyebrow", textContent: "My notes" }),
       ...notes,
       el("div", { className: "actions" },

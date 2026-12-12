@@ -39,3 +39,6 @@ article .eyebrow:first-child { margin-top:0; }
 .note summary { cursor:pointer; min-height:32px; font-weight:600; }
 .page { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; margin-top:10px; }
 .theme { display:flex; margin:0 0 10px auto; border:0; cursor:pointer; font-family:inherit; }
+ol { padding-left:22px; }
+.q { padding:10px 0; }
+.q summary { cursor:pointer; color:var(--tint); font-size:15px; min-height:30px; }
