@@ -115,6 +115,30 @@
           "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
           "type": "video",
           "paid": false
+        },
+        {
+          "title": "MIT 18.05 class 1 problems: counting",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class01_pset.pdf",
+          "type": "test sheet",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 class 2 problems: events, poker hands",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class02_pset.pdf",
+          "type": "test sheet",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 problem set 1: poker, dice, birthdays",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01.pdf",
+          "type": "test sheet",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 problem set 1 solutions (open after trying)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01_sol.pdf",
+          "type": "test sheet",
+          "paid": false
         }
       ],
       "tasks": [
@@ -136,6 +160,14 @@
         },
         {
           "title": "Solve the 10 practice questions",
+          "done": false
+        },
+        {
+          "title": "Watch Stat 110 lecture 2",
+          "done": true
+        },
+        {
+          "title": "MIT class 1 and 2 problems, then problem set 1",
           "done": false
         }
       ],
@@ -179,6 +211,22 @@
         {
           "q": "On a grid, how many paths go from (0,0) to (4,3) using only steps right or up?",
           "a": "35: choose which 3 of the 7 steps go up, C(7,3)."
+        },
+        {
+          "q": "Explain with a story, without algebra, why C(n,k) = C(n,n−k).",
+          "a": "Choosing the k people who are in is the same as choosing the n−k who are left out."
+        },
+        {
+          "q": "Explain with a story why k × C(n,k) = n × C(n−1,k−1).",
+          "a": "Count teams of k with a captain. Pick the team then the captain, or pick the captain then the other k−1."
+        },
+        {
+          "q": "Explain with a story why C(m+n,k) is the sum over j of C(m,j) × C(n,k−j).",
+          "a": "Choose k people from m women and n men, split by the number j of women chosen."
+        },
+        {
+          "q": "P(A) = 0.6 and P(B) = 0.7. What are the smallest and largest possible values of P(A and B)?",
+          "a": "Between 0.3 and 0.6. P(A or B) = 1.3 − P(A and B) cannot exceed 1, and the overlap cannot exceed P(A)."
         }
       ]
     }
