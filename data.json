@@ -5,7 +5,7 @@
       "id": "p01",
       "title": "Counting and combinatorics",
       "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/01-Counting-and-Combinatorics.md",
-      "done": false
+      "done": true
     },
     {
       "id": "p02",
@@ -120,15 +120,15 @@
       "tasks": [
         {
           "title": "Read the note up to the worked examples",
-          "done": false
+          "done": true
         },
         {
           "title": "iPad notes: the four basic counts, stars and bars, derangements",
-          "done": false
+          "done": true
         },
         {
           "title": "Redo the poker hands and three dice examples without looking",
-          "done": false
+          "done": true
         },
         {
           "title": "Watch Stat 110 lecture 1",
@@ -136,7 +136,7 @@
         },
         {
           "title": "Solve the 10 practice questions",
-          "done": false
+          "done": true
         },
         {
           "title": "Watch Stat 110 lecture 2",
@@ -144,7 +144,7 @@
         },
         {
           "title": "MIT class 1 and 2 problems, then problem set 1",
-          "done": false
+          "done": true
         }
       ],
       "questions": [
@@ -329,6 +329,114 @@
       "notes": [
         "day-01/probability-and-counting.pdf"
       ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-12",
+      "title": "Properties of probability and conditioning",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 3: Birthday problem, properties of probability",
+          "url": "https://www.youtube.com/watch?v=LZ5Wergp_PA",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 4: Conditional probability",
+          "url": "https://www.youtube.com/watch?v=P7NE4WF8j-Q",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Conditional probability and Bayes note (The Quant Prep)",
+          "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/02-Conditional-Probability-and-Bayes.md",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lecture 3",
+          "done": false
+        },
+        {
+          "title": "Watch Stat 110 lecture 4",
+          "done": false
+        },
+        {
+          "title": "Read the Bayes note up to the worked examples",
+          "done": false
+        },
+        {
+          "title": "iPad notes: inclusion-exclusion, derangements, conditional probability, Bayes’ rule",
+          "done": false
+        },
+        {
+          "title": "Solve both question sets",
+          "done": false
+        }
+      ],
+      "questions": [
+        {
+          "q": "In a group of n people, what is the probability that at least two share a birthday (365 equally likely days)? What is the smallest n that makes it more than half?",
+          "a": "1 − 365 × 364 × … × (365 − n + 1) / 365ⁿ; n = 23."
+        },
+        {
+          "q": "P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.2. What is P(neither)?",
+          "a": "0.3: P(A or B) = 0.5 + 0.4 − 0.2 = 0.7."
+        },
+        {
+          "q": "A number from 1 to 100 is chosen at random. What is the probability it is divisible by 3 or by 5?",
+          "a": "0.47: 33 + 20 − 6 = 47 numbers."
+        },
+        {
+          "q": "4 people get their hats back at random. What is the probability nobody gets their own? And at least one does?",
+          "a": "3/8 and 5/8. Use inclusion-exclusion: 1 − 1 + 1/2 − 1/6 + 1/24."
+        }
+      ],
+      "sheets": [
+        {
+          "title": "MIT class 3: conditioning and Bayes",
+          "questions": [
+            {
+              "q": "A coin is tossed 4 times. A is “at least three heads”, B is “first toss is tails”. Find P(A given B) and P(B given A).",
+              "a": "1/8 and 1/5."
+            },
+            {
+              "q": "An urn has 5 orange and 2 blue balls. A ball is drawn and replaced by one of the other colour, then a second ball is drawn. What is the probability the second is orange?",
+              "a": "32/49: (5/7)(4/7) + (2/7)(6/7)."
+            },
+            {
+              "q": "In the same urn game, given the second ball was orange, what is the probability the first was orange?",
+              "a": "5/8: (20/49) / (32/49)."
+            },
+            {
+              "q": "Monty Hall: you pick one of 3 doors and the host, who knows where the car is, opens another door with a goat. Should you switch? Draw the tree.",
+              "a": "Switch: you win with probability 2/3."
+            },
+            {
+              "q": "Roll two dice. A is “first die is 3”, B is “sum is 6”, C is “sum is 7”. Which of B and C is A independent of?",
+              "a": "Only C."
+            },
+            {
+              "q": "Of 1,000,000 squirrels, 100 are evil. An alarm goes off for 99% of evil ones and 1% of good ones. If it goes off, what is the probability the squirrel is evil?",
+              "a": "99/10,098 = 1/102, just under 1%."
+            },
+            {
+              "q": "Is that alarm worth using?",
+              "a": "Not on its own: about 99 of every 100 alarms are false. It might do as a first screen before a better test."
+            },
+            {
+              "q": "A 6-sided or 8-sided die is picked at random and rolled. For each result, what is the probability it was the 6-sided die?",
+              "a": "4/7 for results 1 to 6, and 0 for 7 or 8."
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "text": "MIT questions adapted from MIT OpenCourseWare 18.05, Spring 2022, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+      }
     }
   ]
 }
