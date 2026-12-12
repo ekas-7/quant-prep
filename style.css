@@ -1,0 +1,35 @@
+/* White, sky and ink, one blue accent. */
+:root {
+  color-scheme: light;
+  --group:#f4f4f6; --ink:#111; --muted:#6e6e73; --line:#e5e5ea; --tint:#2f6bff; --sky-top:#e9efff;
+  --grad:linear-gradient(100deg,#2f6bff,#a78bfa 60%,#f07fb0);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+}
+* { box-sizing:border-box; margin:0; }
+body { font:17px/1.5 var(--font); color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; padding:16px; }
+main { max-width:760px; margin:0 auto; }
+h1,h2,h3 { font-family:var(--serif); font-weight:500; letter-spacing:-.02em; line-height:1.1; }
+h1 { font-size:clamp(36px,7vw,58px); }
+h2 { font-size:30px; margin:40px 0 14px; }
+h3 { font-size:22px; }
+a { color:var(--tint); text-decoration:none; }
+ul { list-style:none; padding:0; }
+.hero { background:linear-gradient(180deg,rgba(12,28,80,.15),rgba(12,28,80,.55)),url(assets/sky-hero.webp) center/cover var(--tint); color:#fff; text-shadow:0 1px 12px rgba(12,28,80,.45); border-radius:28px; padding:56px 28px 32px; }
+.hero p { margin-top:12px; max-width:34ch; }
+.eyebrow { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.card { border:1px solid var(--line); border-radius:26px; box-shadow:0 2px 8px rgba(0,0,0,.05); padding:22px; margin-bottom:14px; }
+.quiet { background:var(--group); border:0; box-shadow:none; }
+.check label { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+.check li:last-child label { border:0; }
+.check input { width:22px; height:22px; accent-color:var(--tint); flex:none; }
+.check a { margin-left:auto; white-space:nowrap; font-size:15px; }
+.check input:checked + span { color:var(--muted); text-decoration:line-through; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.btn { display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:999px; background:var(--ink); color:#fff; font-weight:600; font-size:15px; }
+.btn.ghost { background:var(--group); color:var(--ink); }
+.muted { color:var(--muted); }
+footer { margin:40px 0 16px; font-size:14px; color:var(--muted); }
+article h3 { margin:4px 0 6px; }
+article .eyebrow { margin-top:16px; }
+article .eyebrow:first-child { margin-top:0; }

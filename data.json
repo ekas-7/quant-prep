@@ -1,0 +1,124 @@
+{
+  "phase": "Probability foundations",
+  "topics": [
+    {
+      "id": "p01",
+      "title": "Counting and combinatorics",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/01-Counting-and-Combinatorics.md",
+      "done": false
+    },
+    {
+      "id": "p02",
+      "title": "Conditional probability and Bayes",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/02-Conditional-Probability-and-Bayes.md",
+      "done": false
+    },
+    {
+      "id": "p03",
+      "title": "Random variables and distributions",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/03-Random-Variables-and-Distributions.md",
+      "done": false
+    },
+    {
+      "id": "p04",
+      "title": "Expectation, variance and linearity",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/04-Expectation-Variance-and-Linearity.md",
+      "done": false
+    },
+    {
+      "id": "p05",
+      "title": "Joint distributions and transformations",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/05-Joint-Distributions-and-Transformations.md",
+      "done": false
+    },
+    {
+      "id": "p06",
+      "title": "Inequalities and limit theorems",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/06-Inequalities-and-Limit-Theorems.md",
+      "done": false
+    },
+    {
+      "id": "p07",
+      "title": "Generating functions",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/07-Generating-Functions.md",
+      "done": false
+    },
+    {
+      "id": "p08",
+      "title": "Order statistics and extremes",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/08-Order-Statistics-and-Extremes.md",
+      "done": false
+    },
+    {
+      "id": "p09",
+      "title": "Geometric probability",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/09-Geometric-Probability.md",
+      "done": false
+    },
+    {
+      "id": "p10",
+      "title": "Markov chains",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/10-Markov-Chains.md",
+      "done": false
+    },
+    {
+      "id": "p11",
+      "title": "Random walks and gambler's ruin",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/11-Random-Walks-and-Gamblers-Ruin.md",
+      "done": false
+    },
+    {
+      "id": "p12",
+      "title": "Martingales and optional stopping",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/12-Martingales-and-Optional-Stopping.md",
+      "done": false
+    },
+    {
+      "id": "p13",
+      "title": "Poisson processes",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/13-Poisson-Processes.md",
+      "done": false
+    },
+    {
+      "id": "p14",
+      "title": "Classic expectation problems",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/14-Classic-Expectation-Problems.md",
+      "done": false
+    },
+    {
+      "id": "p15",
+      "title": "Probability problem set",
+      "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/15-Probability-Problem-Set.md",
+      "done": false
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-12",
+      "title": "Counting and combinatorics",
+      "resources": [
+        {
+          "title": "Counting and combinatorics note (The Quant Prep)",
+          "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/01-Counting-and-Combinatorics.md",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Read the note up to the worked examples",
+          "done": false
+        },
+        {
+          "title": "iPad notes: the four basic counts, stars and bars, derangements",
+          "done": false
+        },
+        {
+          "title": "Redo the poker hands and three dice examples without looking",
+          "done": false
+        }
+      ]
+    }
+  ]
+}
