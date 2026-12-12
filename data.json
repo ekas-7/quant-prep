@@ -103,6 +103,18 @@
           "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/01-Counting-and-Combinatorics.md",
           "type": "article",
           "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 1: Probability and counting (Harvard)",
+          "url": "https://www.youtube.com/watch?v=KbB0FjPg0mw",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 2: Story proofs, axioms of probability",
+          "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
+          "type": "video",
+          "paid": false
         }
       ],
       "tasks": [
