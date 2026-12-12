@@ -13,7 +13,6 @@ const el = (tag, props = {}, ...kids) => {
 const link = (text, href, className = "") => el("a", { textContent: text, href, className, target: "_blank", rel: "noopener" });
 const isDone = (id, fallback) => ticks[id] ?? fallback;
 const intent = (text, url) => "https://x.com/intent/post?" + new URLSearchParams({ text, url });
-const folder = (n) => `notes/day-${String(n).padStart(2, "0")}`;
 
 function tickRow(id, title, fallback, extra) {
   const box = el("input", { type: "checkbox", checked: isDone(id, fallback) });
@@ -27,17 +26,43 @@ function tickRow(id, title, fallback, extra) {
   return el("li", {}, label);
 }
 
-// Files uploaded to a day's notes folder, listed live from GitHub.
-const noteCache = {};
-async function listNotes(n, target) {
-  try {
-    noteCache[n] ??= fetch(`https://api.github.com/repos/ekas-7/quant-prep/contents/${folder(n)}`).then((r) => (r.ok ? r.json() : []));
-    const files = (await noteCache[n]).filter((f) => !f.name.startsWith("."));
-    target.replaceChildren(...files.map((f) => el("li", {}, link(f.name, f.html_url))));
-    if (!files.length) target.append(el("li", { className: "muted", textContent: "No notes uploaded yet." }));
-  } catch {
-    target.replaceChildren(el("li", {}, link("Open the notes folder", `${REPO}/tree/main/${folder(n)}`)));
+// Notes are files under notes/, listed in each day's "notes" array. PDFs are drawn page by page
+// because Safari on iPad shows only the first page of an embedded PDF.
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
+const viewers = {};
+
+async function drawPdf(url, target) {
+  const pdfjs = await import(PDFJS + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+  const pdf = await pdfjs.getDocument(url).promise;
+  target.replaceChildren();
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const viewport = page.getViewport({ scale: 1400 / page.getViewport({ scale: 1 }).width });
+    const canvas = el("canvas", { width: viewport.width, height: viewport.height, className: "page" });
+    target.append(canvas);
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
   }
+}
+
+function noteViewer(path) {
+  if (viewers[path]) return viewers[path];
+  const name = path.split("/").pop();
+  const url = "notes/" + path.split("/").map(encodeURIComponent).join("/");
+  const body = el("div", {});
+  const box = el("details", { className: "note" }, el("summary", { textContent: name }), link("Open file", url), body);
+  let drawn = false;
+  box.ontoggle = () => {
+    if (!box.open || drawn) return;
+    drawn = true;
+    if (!/\.pdf$/i.test(name)) return body.append(el("img", { src: url, alt: name, className: "page" }));
+    body.textContent = "Loading pages";
+    drawPdf(url, body).catch(() => {
+      drawn = false;
+      body.textContent = "Could not show the pages here. Use Open file.";
+    });
+  };
+  return (viewers[path] = box);
 }
 
 let data;
@@ -45,8 +70,9 @@ function render() {
   const done = data.topics.filter((t) => isDone(t.id, t.done)).length;
 
   const days = [...data.days].reverse().map((d) => {
-    const notes = el("ul", {}, el("li", { className: "muted", textContent: "Loading notes" }));
-    listNotes(d.day, notes);
+    const notes = d.notes?.length
+      ? d.notes.map(noteViewer)
+      : [el("p", { className: "muted", textContent: "No notes yet." })];
     return el("article", { className: "card", id: `day-${d.day}` },
       el("p", { className: "eyebrow", textContent: `Day ${d.day} · ${d.date}` }),
       el("h3", { textContent: d.title }),
@@ -55,10 +81,9 @@ function render() {
       el("p", { className: "eyebrow", textContent: "To do" }),
       el("ul", { className: "check" }, ...d.tasks.map((t, i) => tickRow(`d${d.day}-${i}`, t.title, t.done))),
       el("p", { className: "eyebrow", textContent: "My notes" }),
-      notes,
+      ...notes,
       el("div", { className: "actions" },
-        link("Post on X", intent(`Day ${d.day} of quant prep: ${d.title}.`, `${SITE}d/${d.day}/`), "btn"),
-        link("Upload notes", `${REPO}/upload/main/${folder(d.day)}`, "btn ghost")));
+        link("Post on X", intent(`Day ${d.day} of quant prep: ${d.title}.`, `${SITE}d/${d.day}/`), "btn")));
   });
   if (!days.length) {
     days.push(el("div", { className: "card quiet" },

@@ -33,3 +33,6 @@ footer { margin:40px 0 16px; font-size:14px; color:var(--muted); }
 article h3 { margin:4px 0 6px; }
 article .eyebrow { margin-top:16px; }
 article .eyebrow:first-child { margin-top:0; }
+.note { border-top:1px solid var(--line); padding:10px 0; }
+.note summary { cursor:pointer; min-height:32px; font-weight:600; }
+.page { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; margin-top:10px; }
