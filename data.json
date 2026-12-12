@@ -237,6 +237,12 @@
               "q": "In 10 coin flips, how many ways are there to get exactly 3 heads, and what is the probability with a fair coin?",
               "a": "120 ways; 120/1024 = 15/128, about 11.7%."
             }
+          ],
+          "links": [
+            {
+              "title": "Original sheet (PDF)",
+              "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class01_pset.pdf"
+            }
           ]
         },
         {
@@ -273,6 +279,12 @@
             {
               "q": "A possibly unfair coin with P(heads) = p is flipped twice. Which is more likely: both flips the same, or different?",
               "a": "The same: p² + (1−p)² − 2p(1−p) = (1−2p)², which is never negative. Equal only when p = 0.5."
+            }
+          ],
+          "links": [
+            {
+              "title": "Original sheet (PDF)",
+              "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class02_pset.pdf"
             }
           ]
         },
@@ -318,6 +330,16 @@
             {
               "q": "Simulate: what is the smallest n with P(C) above 0.5?",
               "a": "88. Simulations may also suggest 87, which is just under 0.5."
+            }
+          ],
+          "links": [
+            {
+              "title": "Original sheet (PDF)",
+              "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01.pdf"
+            },
+            {
+              "title": "Official solutions (PDF, open after trying)",
+              "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01_sol.pdf"
             }
           ]
         }
@@ -429,6 +451,12 @@
             {
               "q": "A 6-sided or 8-sided die is picked at random and rolled. For each result, what is the probability it was the 6-sided die?",
               "a": "4/7 for results 1 to 6, and 0 for 7 or 8."
+            }
+          ],
+          "links": [
+            {
+              "title": "Original sheet (PDF)",
+              "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03_pset.pdf"
             }
           ]
         }
