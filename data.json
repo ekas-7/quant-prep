@@ -115,30 +115,6 @@
           "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
           "type": "video",
           "paid": false
-        },
-        {
-          "title": "MIT 18.05 class 1 problems: counting",
-          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class01_pset.pdf",
-          "type": "test sheet",
-          "paid": false
-        },
-        {
-          "title": "MIT 18.05 class 2 problems: events, poker hands",
-          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class02_pset.pdf",
-          "type": "test sheet",
-          "paid": false
-        },
-        {
-          "title": "MIT 18.05 problem set 1: poker, dice, birthdays",
-          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01.pdf",
-          "type": "test sheet",
-          "paid": false
-        },
-        {
-          "title": "MIT 18.05 problem set 1 solutions (open after trying)",
-          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset01_sol.pdf",
-          "type": "test sheet",
-          "paid": false
         }
       ],
       "tasks": [
@@ -228,7 +204,128 @@
           "q": "P(A) = 0.6 and P(B) = 0.7. What are the smallest and largest possible values of P(A and B)?",
           "a": "Between 0.3 and 0.6. P(A or B) = 1.3 − P(A and B) cannot exceed 1, and the overlap cannot exceed P(A)."
         }
-      ]
+      ],
+      "sheets": [
+        {
+          "title": "MIT class 1: counting",
+          "questions": [
+            {
+              "q": "The probability of a one-pair poker hand is: less than 5%, 5–10%, 10–20%, 20–40% or more than 40%?",
+              "a": "More than 40% (about 42.3%)."
+            },
+            {
+              "q": "DNA uses the letters A, C, G, T. How many sequences of length 3 are there?",
+              "a": "64: 4³."
+            },
+            {
+              "q": "How many DNA sequences of length 3 have no repeated letter?",
+              "a": "24: 4 × 3 × 2."
+            },
+            {
+              "q": "In a band, 7 people sing, 4 play guitar and 2 do both. How many people are in the band?",
+              "a": "9: 7 + 4 − 2."
+            },
+            {
+              "q": "5 runners are in a 100m final. In how many ways can gold, silver and bronze be awarded?",
+              "a": "60: 5 × 4 × 3."
+            },
+            {
+              "q": "An outfit is one shirt, one sweater and one pair of pants. Shirts: 3 black, 3 red, 2 green. Sweaters: 1 black, 2 red, 1 green. Pants: 2 denim, 2 black. Green and red are never worn together. How many outfits?",
+              "a": "100: of 32 shirt and sweater pairs, 7 mix red with green; 25 × 4 pants."
+            },
+            {
+              "q": "In 10 coin flips, how many ways are there to get exactly 3 heads, and what is the probability with a fair coin?",
+              "a": "120 ways; 120/1024 = 15/128, about 11.7%."
+            }
+          ]
+        },
+        {
+          "title": "MIT class 2: events, poker and dice",
+          "questions": [
+            {
+              "q": "A coin is tossed 3 times. Which set is “exactly two heads”: {THH, HTH, HHT, HHH}, {THH, HTH, HHT} or {HTH, THH}?",
+              "a": "{THH, HTH, HHT}."
+            },
+            {
+              "q": "Which describes {THH, HTH, HHT}: exactly one head, exactly one tail, at most one tail, or none of these?",
+              "a": "Exactly one tail. “At most one tail” would also include HHH."
+            },
+            {
+              "q": "In 3 tosses, are “exactly 2 heads” and “exactly 2 tails” disjoint?",
+              "a": "Yes. Three tosses cannot have both."
+            },
+            {
+              "q": "Does “A implies B” mean the same as A ⊆ B?",
+              "a": "Yes: every outcome in A is also in B."
+            },
+            {
+              "q": "How many 5-card hands have exactly one pair, and what is the probability?",
+              "a": "1,098,240 = 13 × C(4,2) × C(12,3) × 4³, about 42.3%."
+            },
+            {
+              "q": "A class of 50 has 20 male and 25 brown-eyed students. What values can P(male or brown-eyed) take for a random student?",
+              "a": "From 0.5 (all the males are brown-eyed) to 0.9 (no overlap)."
+            },
+            {
+              "q": "Roll a 20-sided die 9 times. What is the probability that all rolls are different?",
+              "a": "20 × 19 × … × 12 / 20⁹, about 11.9%."
+            },
+            {
+              "q": "A possibly unfair coin with P(heads) = p is flipped twice. Which is more likely: both flips the same, or different?",
+              "a": "The same: p² + (1−p)² − 2p(1−p) = (1−2p)², which is never negative. Equal only when p = 0.5."
+            }
+          ]
+        },
+        {
+          "title": "MIT problem set 1",
+          "questions": [
+            {
+              "q": "In a 6-card hand, which is more likely: two pair (two ranks twice, two other different ranks) or three of a kind (one rank three times, three other different ranks)? Find both.",
+              "a": "Two pair, about 0.1214: C(13,2) C(4,2)² C(11,2) 4². Three of a kind, about 0.0360: 13 × 4 × C(12,3) × 4³. Divide each by C(52,6)."
+            },
+            {
+              "q": "Dice: Blue 3 3 3 3 3 6, Orange 1 4 4 4 4 4, White 2 2 2 5 5 5. Find P(White beats Orange), P(Orange beats Blue) and P(Blue beats White). Can you rank the dice?",
+              "a": "7/12, 25/36, 7/12. No ranking: each die beats another in a circle."
+            },
+            {
+              "q": "Roll two White dice against two Blue dice. What is the probability the White total is larger?",
+              "a": "85/144."
+            },
+            {
+              "q": "n people have birthdays on 365 equally likely days. What are the sample space and the probability of one outcome?",
+              "a": "All sequences of n birthdays, each with probability 1/365ⁿ."
+            },
+            {
+              "q": "Describe as sets of sequences: A, someone shares your birthday; B, two people share a birthday; C, three people share a birthday.",
+              "a": "With your birthday b: A has some entry equal to b. B has two positions with equal entries. C has three positions with equal entries."
+            },
+            {
+              "q": "Find P(A) and the smallest n with P(A) above 0.5.",
+              "a": "1 − (364/365)ⁿ, so n = 253."
+            },
+            {
+              "q": "Without calculating, why is that n more than 365/2?",
+              "a": "365/2 people usually do not have all different birthdays, so they cover fewer than half the days."
+            },
+            {
+              "q": "Simulate with 10,000 trials (Python is fine): what is the smallest n with P(B) above 0.9? Then run 30 trials seven times and compare.",
+              "a": "n = 41. With only 30 trials the estimates vary much more."
+            },
+            {
+              "q": "Find an exact formula for P(B).",
+              "a": "1 − 365 × 364 × … × (365 − n + 1) / 365ⁿ."
+            },
+            {
+              "q": "Simulate: what is the smallest n with P(C) above 0.5?",
+              "a": "88. Simulations may also suggest 87, which is just under 0.5."
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "text": "MIT questions adapted from MIT OpenCourseWare 18.05, Spring 2022, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+      }
     }
   ]
 }

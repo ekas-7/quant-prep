@@ -69,6 +69,12 @@ function noteViewer(path) {
 const answers = {};
 const answer = (id, text) => (answers[id] ??= el("details", {}, el("summary", { textContent: "Show answer" }), el("p", { textContent: text })));
 
+// Each question set folds away; it stays open while you tick things elsewhere on the page.
+const lists = {};
+const questionList = (day, title, items, key) => (lists[`${day}-${key}`] ??= el("details", { className: "note" },
+  el("summary", { textContent: `${title} (${items.length})` }),
+  el("ol", {}, ...items.map((x, i) => el("li", { className: "q" }, x.q, answer(`d${day}-${key}-${i}`, x.a))))));
+
 let data;
 function render() {
   const done = data.topics.filter((t) => isDone(t.id, t.done)).length;
@@ -84,10 +90,9 @@ function render() {
       el("ul", {}, ...d.resources.map((r) => el("li", {}, link(r.title, r.url), ` · ${r.type}${r.paid ? ", paid" : ""}`))),
       el("p", { className: "eyebrow", textContent: "To do" }),
       el("ul", { className: "check" }, ...d.tasks.map((t, i) => tickRow(`d${d.day}-${i}`, t.title, t.done))),
-      ...(d.questions ? [
-        el("p", { className: "eyebrow", textContent: "Practice questions" }),
-        el("ol", {}, ...d.questions.map((x, i) => el("li", { className: "q" }, x.q, answer(`d${d.day}-q${i}`, x.a)))),
-      ] : []),
+      ...(d.questions ? [questionList(d.day, "Practice questions", d.questions, "q")] : []),
+      ...(d.sheets || []).map((s, i) => questionList(d.day, s.title, s.questions, `s${i}`)),
+      ...(d.credit ? [el("p", { className: "muted credit" }, link(d.credit.text, d.credit.url))] : []),
       el("p", { className: "eyebrow", textContent: "My notes" }),
       ...notes,
       el("div", { className: "actions" },

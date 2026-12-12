@@ -42,3 +42,4 @@ article .eyebrow:first-child { margin-top:0; }
 ol { padding-left:22px; }
 .q { padding:10px 0; }
 .q summary { cursor:pointer; color:var(--tint); font-size:15px; min-height:30px; }
+.credit { font-size:13px; margin-top:8px; }
