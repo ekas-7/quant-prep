@@ -9,10 +9,15 @@
 <meta property="og:image" content="https://ekas-7.github.io/quant-prep/og.png">
 <meta property="og:url" content="https://ekas-7.github.io/quant-prep/">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+  let theme; try { theme = localStorage.getItem("quant-prep-theme"); } catch {}
+  document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
+  <button type="button" class="btn ghost theme" id="theme"></button>
   <header class="hero">
     <h1>Quant prep, one day at a time.</h1>
     <p>We agree on the topic, study it and keep notes.</p>

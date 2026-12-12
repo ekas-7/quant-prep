@@ -98,3 +98,15 @@ function render() {
 }
 
 fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((json) => { data = json; render(); });
+
+const themeButton = document.getElementById("theme");
+const nameThemeButton = () => {
+  themeButton.textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+};
+themeButton.onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("quant-prep-theme", next);
+  nameThemeButton();
+};
+nameThemeButton();
