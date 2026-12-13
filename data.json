@@ -392,7 +392,8 @@
       },
       "notes": [
         "day-01/probability-and-counting.pdf"
-      ]
+      ],
+      "claudeNotes": "day-01/claude.html"
     },
     {
       "day": 2,
@@ -531,7 +532,8 @@
       },
       "notes": [
         "day-02/properties-and-conditioning.pdf"
-      ]
+      ],
+      "claudeNotes": "day-02/claude.html"
     },
     {
       "day": 3,

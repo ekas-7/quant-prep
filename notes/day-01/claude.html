@@ -1,0 +1,36 @@
+<h4>Setup</h4>
+<ul>
+<li><b>Sample space S</b>: all possible outcomes. <b>Event</b>: a subset of S.</li>
+<li><b>Naive probability</b>: P(A) = |A| / |S|. Only when S is finite and every outcome is equally likely.</li>
+<li><b>General definition</b>: a probability space is S plus a function P with values in [0, 1], where P(∅) = 0, P(S) = 1, and the probabilities of disjoint events add.</li>
+<li><b>Multiplication rule</b>: if step 1 has n₁ outcomes, then step 2 has n₂ and so on, there are n₁ × n₂ × … × n<sub>r</sub> in total.</li>
+</ul>
+
+<h4>Pick k from n: ask two questions first</h4>
+<p>Can an item repeat? Does order matter?</p>
+<table>
+<tr><th></th><th>Order matters</th><th>Order does not</th></tr>
+<tr><th>With repeats</th><td>nᵏ</td><td>C(n+k−1, k)</td></tr>
+<tr><th>No repeats</th><td>n! / (n−k)!</td><td>C(n, k) = n! / (k! (n−k)!)</td></tr>
+</table>
+<p><b>Trap:</b> in the with-repeats, order-ignored cell, the choices are not equally likely. Do not use it as a sample space for dice or coins.</p>
+
+<h4>Stars and bars</h4>
+<p>k identical balls into n distinct boxes: arrange k stars and n−1 bars, so C(n+k−1, k) ways. If every box needs at least one, place one in each first: C(k−1, n−1).</p>
+
+<h4>Story proofs</h4>
+<ul>
+<li>C(n, k) = C(n, n−k): choosing who is in is choosing who is out.</li>
+<li>k C(n, k) = n C(n−1, k−1): a team of k with a captain, counted team first or captain first.</li>
+<li>C(m+n, k) = Σ C(m, j) C(n, k−j) (Vandermonde): split by how many come from the first group.</li>
+</ul>
+
+<h4>Worth knowing by heart</h4>
+<ul>
+<li>Full house: 13 · C(4,3) · 12 · C(4,2) / C(52,5) ≈ 0.14%.</li>
+<li>One pair: 13 · C(4,2) · C(12,3) · 4³ / C(52,5) ≈ 42.3%.</li>
+<li>10 people into teams of 4 and 6: C(10,4) = 210. Into two unnamed teams of 5: C(10,5) / 2 = 126.</li>
+</ul>
+
+<h4>Check yourself</h4>
+<p>Why divide by 2 for two teams of 5, but not for teams of 4 and 6?</p>

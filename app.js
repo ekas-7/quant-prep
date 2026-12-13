@@ -76,6 +76,31 @@ const questionList = (day, title, items, key, links = []) => (lists[`${day}-${ke
   el("ul", {}, ...links.map((l) => el("li", {}, link(l.title, l.url)))),
   el("ol", {}, ...items.map((x, i) => el("li", { className: "q" }, x.q, answer(`d${day}-${key}-${i}`, x.a))))));
 
+// Each day can hold two sets of notes, switched with tabs. The choice survives redraws.
+const tabs = {};
+function noteTabs(d, mine) {
+  if (tabs[d.day]) return tabs[d.day];
+  const own = el("div", {}, ...mine);
+  const theirs = el("div", { className: "typed", hidden: true });
+  const buttons = ["My notes", "Claude’s notes"].map((name) => el("button", { type: "button", textContent: name }));
+  let loaded = false;
+  const show = (i) => {
+    buttons.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+    own.hidden = i !== 0;
+    theirs.hidden = i !== 1;
+    if (i !== 1 || loaded) return;
+    loaded = true;
+    theirs.textContent = "Loading notes";
+    fetch("notes/" + d.claudeNotes, { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((html) => { theirs.innerHTML = html; })
+      .catch(() => { loaded = false; theirs.textContent = "Could not load the notes. Try the tab again."; });
+  };
+  buttons.forEach((b, i) => { b.onclick = () => show(i); });
+  show(0);
+  return (tabs[d.day] = el("div", {}, el("div", { className: "tabs" }, ...buttons), own, theirs));
+}
+
 let data;
 function render() {
   const done = data.topics.filter((t) => isDone(t.id, t.done)).length;
@@ -94,8 +119,7 @@ function render() {
       ...(d.questions ? [questionList(d.day, "Practice questions", d.questions, "q")] : []),
       ...(d.sheets || []).map((s, i) => questionList(d.day, s.title, s.questions, `s${i}`, s.links)),
       ...(d.credit ? [el("p", { className: "muted credit" }, link(d.credit.text, d.credit.url))] : []),
-      el("p", { className: "eyebrow", textContent: "My notes" }),
-      ...notes,
+      ...(d.claudeNotes ? [noteTabs(d, notes)] : [el("p", { className: "eyebrow", textContent: "My notes" }), ...notes]),
       el("div", { className: "actions" },
         link("Post on X", intent(`Day ${d.day} of quant prep: ${d.title}.`, `${SITE}d/${d.day}/`), "btn")));
   });
