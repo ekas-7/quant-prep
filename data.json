@@ -578,7 +578,11 @@
           "title": "Solve MIT problem set 2, problems 1, 2 and 4",
           "done": false
         }
-      ]
+      ],
+      "notes": [
+        "day-03/bayes-and-conditional-independence.pdf"
+      ],
+      "claudeNotes": "day-03/claude.html"
     }
   ]
 }
