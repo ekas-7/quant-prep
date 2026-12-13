@@ -583,6 +583,57 @@
         "day-03/bayes-and-conditional-independence.pdf"
       ],
       "claudeNotes": "day-03/claude.html"
+    },
+    {
+      "day": 4,
+      "date": "2026-12-13",
+      "title": "Random variables and distributions",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 7: Gambler’s ruin and random variables",
+          "url": "https://www.youtube.com/watch?v=PNrqCdslGi4",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 8: Random variables and their distributions",
+          "url": "https://www.youtube.com/watch?v=k2BB0p8byGA",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Random variables and distributions note (The Quant Prep)",
+          "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/03-Random-Variables-and-Distributions.md",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 reading: discrete random variables (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class04-prep-a.pdf",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 class 4 problems (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class04_pset.pdf",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lectures 7 and 8, and make one iPad page: PMF and CDF, then Bernoulli, binomial, geometric and hypergeometric",
+          "done": false
+        },
+        {
+          "title": "Solve the CDF concept question and problem 5 from MIT class 4",
+          "done": false
+        },
+        {
+          "title": "C++: simulate 1,000 orders that each fail with probability 0.001, and check that P(at least one failure) is about 0.632",
+          "done": false
+        }
+      ]
     }
   ]
 }
