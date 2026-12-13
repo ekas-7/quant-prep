@@ -379,31 +379,31 @@
       "tasks": [
         {
           "title": "Watch Stat 110 lecture 3",
-          "done": false
+          "done": true
         },
         {
           "title": "Watch Stat 110 lecture 4",
-          "done": false
+          "done": true
         },
         {
           "title": "Read the Bayes note up to the worked examples",
-          "done": false
+          "done": true
         },
         {
           "title": "iPad notes: inclusion-exclusion, derangements, conditional probability, Bayes’ rule",
-          "done": false
+          "done": true
         },
         {
           "title": "Solve both question sets",
-          "done": false
+          "done": true
         },
         {
           "title": "C++: simulate Monty Hall (switch vs stay)",
-          "done": false
+          "done": true
         },
         {
           "title": "C++: simulate the hat problem (derangements)",
-          "done": false
+          "done": true
         }
       ],
       "questions": [
@@ -487,6 +487,51 @@
         "text": "MIT questions adapted from MIT OpenCourseWare 18.05, Spring 2022, CC BY-NC-SA 4.0",
         "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
       }
+    },
+    {
+      "day": 3,
+      "date": "2026-12-13",
+      "title": "Bayes and conditional independence",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 5: Conditioning continued, law of total probability",
+          "url": "https://www.youtube.com/watch?v=JzDvVgNDxo8",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 6: Monty Hall, Simpson’s paradox",
+          "url": "https://www.youtube.com/watch?v=fDcjhAKuhqQ",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Conditional probability and Bayes note (The Quant Prep)",
+          "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/02-Conditional-Probability-and-Bayes.md",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 problem set 2 (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset02.pdf",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lectures 5 and 6, and make one iPad page: total probability, odds form of Bayes, independence vs conditional independence",
+          "done": false
+        },
+        {
+          "title": "Redo examples 1, 3 and 5 from the Bayes note without looking",
+          "done": false
+        },
+        {
+          "title": "Solve MIT problem set 2, problems 1, 2 and 4",
+          "done": false
+        }
+      ]
     }
   ]
 }
