@@ -528,7 +528,10 @@
       "credit": {
         "text": "MIT questions adapted from MIT OpenCourseWare 18.05, Spring 2022, CC BY-NC-SA 4.0",
         "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
-      }
+      },
+      "notes": [
+        "day-02/properties-and-conditioning.pdf"
+      ]
     },
     {
       "day": 3,
