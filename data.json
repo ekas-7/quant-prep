@@ -115,6 +115,48 @@
           "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
           "type": "video",
           "paid": false
+        },
+        {
+          "title": "Multinomial combinations (Harry Crane)",
+          "url": "https://www.youtube.com/watch?v=ZiAYTc6v0YM",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Introduction to stars and bars (Mathispower4u)",
+          "url": "https://www.youtube.com/watch?v=40HxI6Uc00Q",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 3: Birthday problem, inclusion-exclusion, matching problem",
+          "url": "https://www.youtube.com/watch?v=LZ5Wergp_PA",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Derangements (Numberphile)",
+          "url": "https://www.youtube.com/watch?v=pbXg5EI5t4c",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "The hat-check problem: why the chance of no match is 1/e (The Software Engineer)",
+          "url": "https://www.youtube.com/watch?v=n39kMiYzZvI",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Bertrand’s ballot problem, graphical solution (Aha! Problems)",
+          "url": "https://www.youtube.com/watch?v=ebKPaj9Pj6s",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Catalan numbers (Mathemaniac)",
+          "url": "https://www.youtube.com/watch?v=Rz01xHKrz8k",
+          "type": "video",
+          "paid": false
         }
       ],
       "tasks": [
