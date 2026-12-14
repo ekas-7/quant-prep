@@ -633,6 +633,9 @@
           "title": "C++: simulate 1,000 orders that each fail with probability 0.001, and check that P(at least one failure) is about 0.632",
           "done": false
         }
+      ],
+      "notes": [
+        "day-04/gamblers-ruin-notes.html"
       ]
     }
   ]

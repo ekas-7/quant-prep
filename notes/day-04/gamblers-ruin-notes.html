@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambler's Ruin and Random Variables</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d6cf; --card:#fff;
+          --blue:#2f6fde; --blue-soft:#e8f0fd; --orange:#e2711d; --orange-soft:#fdf0e6; --green:#1f9d6b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+          --bg:#17171a; --fg:#ececef; --muted:#a0a0a8; --line:#3a3a40; --card:#202024;
+          --blue:#6b9cf5; --blue-soft:#1f2a40; --orange:#f39a55; --orange-soft:#3a2a1d; --green:#3fc48f; } }
+  :root[data-theme="dark"] { --bg:#17171a; --fg:#ececef; --muted:#a0a0a8; --line:#3a3a40; --card:#202024;
+          --blue:#6b9cf5; --blue-soft:#1f2a40; --orange:#f39a55; --orange-soft:#3a2a1d; --green:#3fc48f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 16px 80px; }
+  header .src { color:var(--muted); font-size:15px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:22px; margin:44px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  .tldr { background:var(--blue-soft); border-radius:10px; padding:14px 18px; margin:20px 0; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  a.ts { color:var(--blue); font-size:14px; text-decoration:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .trap { background:var(--orange-soft); border-left:4px solid var(--orange); padding:10px 14px; border-radius:6px; margin:12px 0; }
+  .flow { font-family:ui-monospace,Menlo,monospace; font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:12px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.hl td { background:var(--blue-soft); }
+  dl.terms dt { font-weight:600; } dl.terms dd { margin:0 0 8px; color:var(--muted); }
+  figure { margin:22px 0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  figure svg { width:100%; height:auto; display:block; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  /* diagram parts */
+  .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  .box.b { stroke:var(--blue); } .box.g { stroke:var(--green); } .box.o { stroke:var(--orange); }
+  .lbl { fill:var(--fg); font:600 15px system-ui,sans-serif; text-anchor:middle; }
+  .sub { fill:var(--muted); font:13px ui-monospace,Menlo,monospace; text-anchor:middle; }
+  .ttl { fill:var(--fg); font:700 20px system-ui,sans-serif; text-anchor:middle; letter-spacing:.04em; }
+  .w { stroke:var(--muted); stroke-width:2; fill:none; }
+  .w.b { stroke:var(--blue); } .w.o { stroke:var(--orange); }
+  .pulse { fill:var(--blue); filter:drop-shadow(0 0 6px var(--blue)); }
+  @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Gambler's Ruin and Random Variables</h1>
+  <div class="src">Notes on <a href="https://www.youtube.com/watch?v=PNrqCdslGi4">Lecture 7, Statistics 110</a> · Harvard University · 51:45</div>
+</header>
+
+<div class="tldr"><strong>TL;DR</strong><br>
+Condition on the first step to turn gambler's ruin into a difference equation.<br>
+In a fair game A wins with probability i/N, A's share of the money. A slightly unfair game is ruinous when the stakes are large.<br>
+A random variable is a function from the sample space to the real line; the randomness comes from the experiment.<br>
+A Binomial(n, p) counts successes in n independent Bernoulli(p) trials.</div>
+
+<h2>1. The problem</h2>
+<ul>
+<li><strong>The course in brief:</strong> conditioning is the soul of statistics; the other big idea is random variables and their distributions. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=32s">[00:32]</a></li>
+<li><strong>The game:</strong> A and B bet $1 per independent round until one is bankrupt. A wins a round with probability p, B with q = 1 − p. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=162s">[02:42]</a></li>
+<li><strong>Starting money:</strong> A has $i and B has $(N − i), so the total stays $N. Find the chance that A ends with all of it. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=324s">[05:24]</a></li>
+<li><strong>Random walk view:</strong> a particle starts at i and steps right with probability p or left with q. States 0 and N are absorbing. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=449s">[07:29]</a></li>
+</ul>
+<figure>
+<!-- line y=80, x 60..740; start x=320 -->
+<svg viewBox="0 0 800 140" role="img" aria-label="Random walk with absorbing ends">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+<path class="w" d="M60 80 H740"/>
+<circle class="box o" cx="60" cy="80" r="18"/><text class="lbl" x="60" y="85">0</text>
+<circle class="box g" cx="740" cy="80" r="18"/><text class="lbl" x="740" y="85">N</text>
+<circle class="box b" cx="320" cy="80" r="18"/><text class="lbl" x="320" y="85">i</text>
+<path class="w b" d="M342 80 H440" marker-end="url(#ah)"/><text class="sub" x="391" y="68">p</text>
+<path class="w o" d="M298 80 H200" marker-end="url(#ah)"/><text class="sub" x="249" y="68">q</text>
+<text class="sub" x="70" y="125">A is ruined</text><text class="sub" x="730" y="125">A wins</text>
+</svg>
+<figcaption>The walk tracks A's money and stops for good at either end.</figcaption>
+</figure>
+
+<h2>2. First step analysis</h2>
+<ul>
+<li><strong>Recursive structure:</strong> after one round it is the same problem starting at i + 1 or i − 1, so condition on the first round. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=637s">[10:37]</a></li>
+<li><strong>Don't get greedy:</strong> condition on something that splits the problem into simpler pieces, not on the whole future. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=701s">[11:41]</a></li>
+<li><strong>Solve it generally:</strong> let p<sub>i</sub> be the chance A wins starting with $i. Solving for every i is easier than for one specific number. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=731s">[12:11]</a></li>
+<li><strong>The equation:</strong> by the law of total probability, p<sub>i</sub> = p·p<sub>i+1</sub> + q·p<sub>i−1</sub> for 1 ≤ i ≤ N − 1. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=793s">[13:13]</a></li>
+<li><strong>Boundary conditions:</strong> p<sub>0</sub> = 0 and p<sub>N</sub> = 1. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=855s">[14:15]</a></li>
+</ul>
+<figure>
+<svg viewBox="0 0 800 220" role="img" aria-label="Conditioning on the first round">
+<rect class="box b" x="80" y="85" width="180" height="50" rx="8"/><text class="lbl" x="170" y="115">Start at i</text>
+<rect class="box g" x="520" y="25" width="200" height="50" rx="8"/><text class="lbl" x="620" y="55">Now at i + 1</text>
+<rect class="box o" x="520" y="145" width="200" height="50" rx="8"/><text class="lbl" x="620" y="175">Now at i − 1</text>
+<path class="w" d="M260 110 H390 V50 H518" marker-end="url(#ah)"/><text class="sub" x="455" y="40">A wins: p</text>
+<path class="w" d="M390 110 V170 H518" marker-end="url(#ah)"/><text class="sub" x="455" y="160">A loses: q</text>
+</svg>
+<figcaption>Both branches are the original problem with a new starting point.</figcaption>
+</figure>
+
+<h2>3. Solving the difference equation</h2>
+<ul>
+<li><strong>Discrete analog:</strong> a difference equation is the discrete version of a differential equation. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=950s">[15:50]</a></li>
+<li><strong>Guess a power:</strong> try p<sub>i</sub> = x<sup>i</sup>, which gives p·x² − x + q = 0. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1114s">[18:34]</a></li>
+<li><strong>Two roots:</strong> since 1 − 4pq = (2p − 1)², the roots are 1 and q/p. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1242s">[20:42]</a></li>
+<li><strong>General solution:</strong> when p ≠ q, p<sub>i</sub> = A + B(q/p)<sup>i</sup>. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1336s">[22:16]</a></li>
+<li><strong>Unfair game:</strong> the boundaries give B = −A and p<sub>i</sub> = (1 − (q/p)<sup>i</sup>) / (1 − (q/p)<sup>N</sup>). <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1430s">[23:50]</a></li>
+<li><strong>Fair game:</strong> with p = q the root 1 repeats; taking the limit with L'Hôpital's rule gives p<sub>i</sub> = i/N. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1528s">[25:28]</a></li>
+</ul>
+<div class="trap"><strong>The general-solution trap:</strong> a root of the equation need not meet the boundaries. <span class="flow">find roots → combine them → apply p<sub>0</sub> and p<sub>N</sub></span> <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1336s">[22:16]</a></div>
+<figure>
+<svg viewBox="0 0 800 100" role="img" aria-label="Solution steps">
+<rect class="box" x="20" y="25" width="150" height="50" rx="8"/><text class="lbl" x="95" y="55">Guess x^i</text>
+<rect class="box" x="230" y="25" width="150" height="50" rx="8"/><text class="lbl" x="305" y="55">Find roots</text>
+<rect class="box" x="440" y="25" width="150" height="50" rx="8"/><text class="lbl" x="515" y="55">Combine</text>
+<rect class="box b" x="650" y="25" width="130" height="50" rx="8"/><text class="lbl" x="715" y="55">Boundaries</text>
+<path class="w b" d="M170 50 H228" marker-end="url(#ah)"/><path class="w b" d="M380 50 H438" marker-end="url(#ah)"/><path class="w b" d="M590 50 H648" marker-end="url(#ah)"/>
+</svg>
+<figcaption>Constant-coefficient linear difference equations follow this route.</figcaption>
+</figure>
+
+<h2>4. What the answer means</h2>
+<ul>
+<li><strong>Fair share:</strong> if A starts with 2/3 of the money, A wins with probability 2/3. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1684s">[28:04]</a></li>
+<li><strong>Small edge, big effect:</strong> with p = 0.49 and equal starting money, A's chance collapses as N grows. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1746s">[29:06]</a></li>
+</ul>
+<table><tr><th>Total money N</th><th>Each starts with</th><th>Chance A wins</th></tr>
+<tr><td>20</td><td>$10</td><td>40%</td></tr><tr><td>100</td><td>$50</td><td>12%</td></tr><tr class="hl"><td>200</td><td>$100</td><td>2%</td></tr></table>
+<ul>
+<li><strong>Why "ruin":</strong> casino games are unfair to the gambler and the house usually has more money, so repeated play very likely loses everything. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1806s">[30:06]</a></li>
+<li><strong>No endless game:</strong> A's and B's winning chances add to 1, so playing forever has probability 0. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1838s">[30:38]</a></li>
+</ul>
+
+<h2>5. Random variables</h2>
+<ul>
+<li><strong>Why we need them:</strong> naming every event separately gets unwieldy. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1993s">[33:13]</a></li>
+<li><strong>Definition:</strong> a random variable is a function from the sample space S to the real line. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2362s">[39:22]</a></li>
+<li><strong>Numerical summary:</strong> it summarizes some aspect of an experiment as a number. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2456s">[40:56]</a></li>
+<li><strong>Source of randomness:</strong> the function is fixed; the experiment is random. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2488s">[41:28]</a></li>
+</ul>
+<figure>
+<svg viewBox="0 0 800 200" role="img" aria-label="Random variable as a function">
+<rect class="box b" x="40" y="30" width="220" height="140" rx="60"/><text class="lbl" x="150" y="60">Sample space S</text>
+<circle class="pulse" cx="150" cy="110" r="6"/><text class="sub" x="150" y="140">outcome s</text>
+<path class="w" d="M480 110 H760"/><text class="lbl" x="620" y="60">Real line</text>
+<circle class="box g" cx="620" cy="110" r="8"/><text class="sub" x="620" y="140">X(s)</text>
+<path class="w b" d="M170 110 H608" marker-end="url(#ah)"/><text class="sub" x="370" y="98">X</text>
+</svg>
+<figcaption>X sends each outcome of the experiment to one number.</figcaption>
+</figure>
+
+<h2>6. Bernoulli and Binomial</h2>
+<ul>
+<li><strong>Bernoulli(p):</strong> X is 0 or 1, with P(X = 1) = p and P(X = 0) = 1 − p. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2581s">[43:01]</a></li>
+<li><strong>Events from variables:</strong> "X = 1" means the set of outcomes s with X(s) = 1. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2685s">[44:45]</a></li>
+<li><strong>Binomial(n, p):</strong> the number of successes in n independent Bernoulli(p) trials. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2750s">[45:50]</a></li>
+<li><strong>Distribution:</strong> the blueprint of the probabilities for a random variable. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2843s">[47:23]</a></li>
+<li><strong>PMF:</strong> P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n−k</sup> for k from 0 to n. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2904s">[48:24]</a></li>
+<li><strong>Adding binomials:</strong> if X ~ Bin(n, p) and Y ~ Bin(m, p) are independent, X + Y ~ Bin(n + m, p): just count successes over all n + m trials. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2996s">[49:56]</a></li>
+</ul>
+<figure>
+<svg viewBox="0 0 800 110" role="img" aria-label="Three successes then four failures">
+<g><rect class="box g" x="60" y="20" width="70" height="50" rx="8"/><rect class="box g" x="160" y="20" width="70" height="50" rx="8"/><rect class="box g" x="260" y="20" width="70" height="50" rx="8"/>
+<rect class="box o" x="360" y="20" width="70" height="50" rx="8"/><rect class="box o" x="460" y="20" width="70" height="50" rx="8"/><rect class="box o" x="560" y="20" width="70" height="50" rx="8"/><rect class="box o" x="660" y="20" width="70" height="50" rx="8"/></g>
+<text class="lbl" x="95" y="50">1</text><text class="lbl" x="195" y="50">1</text><text class="lbl" x="295" y="50">1</text><text class="lbl" x="395" y="50">0</text><text class="lbl" x="495" y="50">0</text><text class="lbl" x="595" y="50">0</text><text class="lbl" x="695" y="50">0</text>
+<text class="sub" x="400" y="98">n = 7, k = 3</text>
+</svg>
+<figcaption>This one order has probability p³(1 − p)⁴, and there are C(7, 3) such orders. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2904s">[48:24]</a></figcaption>
+</figure>
+
+<h2>Key terms</h2>
+<dl class="terms">
+<dt>Ruin <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=193s">[03:13]</a></dt><dd>Going bankrupt.</dd>
+<dt>Absorbing state <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=543s">[09:03]</a></dt><dd>A state the walk never leaves.</dd>
+<dt>First step analysis <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=701s">[11:41]</a></dt><dd>Conditioning on the outcome of the first step.</dd>
+<dt>Difference equation <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=950s">[15:50]</a></dt><dd>An equation defining terms through other terms in a sequence.</dd>
+<dt>Random variable <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2362s">[39:22]</a></dt><dd>A function from the sample space to the real numbers.</dd>
+<dt>PMF <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=2966s">[49:26]</a></dt><dd>Probability mass function: the probability of each value.</dd>
+</dl>
+
+<h2>What to take away</h2>
+<ul><li><strong>Recognize the pattern:</strong> don't memorize the formula; learn to condition and to spot the same structure in other problems. <a class="ts" href="https://www.youtube.com/watch?v=PNrqCdslGi4&t=1652s">[27:32]</a></li></ul>
+
+</main>
+</body>
+</html>

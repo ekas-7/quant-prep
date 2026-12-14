@@ -45,6 +45,22 @@ async function drawPdf(url, target) {
   }
 }
 
+// HTML notes are shown in a frame with scripts off. The frame follows the site theme, grows to fit
+// its page and opens links in a new tab.
+function htmlNote(url, title) {
+  const frame = el("iframe", { src: url, title, className: "page" });
+  frame.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+  frame.onload = () => {
+    const doc = frame.contentDocument;
+    doc.head.append(Object.assign(doc.createElement("base"), { target: "_blank" }));
+    const follow = () => { doc.documentElement.dataset.theme = document.documentElement.dataset.theme; };
+    follow();
+    new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    new ResizeObserver(() => { frame.style.height = doc.body.offsetHeight + 2 + "px"; }).observe(doc.body);
+  };
+  return frame;
+}
+
 function noteViewer(path) {
   if (viewers[path]) return viewers[path];
   const name = path.split("/").pop();
@@ -55,6 +71,7 @@ function noteViewer(path) {
   box.ontoggle = () => {
     if (!box.open || drawn) return;
     drawn = true;
+    if (/\.html?$/i.test(name)) return body.append(htmlNote(url, name));
     if (!/\.pdf$/i.test(name)) return body.append(el("img", { src: url, alt: name, className: "page" }));
     body.textContent = "Loading pages";
     drawPdf(url, body).catch(() => {
