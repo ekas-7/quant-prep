@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Variables and Their Distributions</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d6cf; --card:#fff;
+          --blue:#2f6fde; --blue-soft:#e8f0fd; --orange:#e2711d; --orange-soft:#fdf0e6; --green:#1f9d6b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+          --bg:#17171a; --fg:#ececef; --muted:#a0a0a8; --line:#3a3a40; --card:#202024;
+          --blue:#6b9cf5; --blue-soft:#1f2a40; --orange:#f39a55; --orange-soft:#3a2a1d; --green:#3fc48f; } }
+  :root[data-theme="dark"] { --bg:#17171a; --fg:#ececef; --muted:#a0a0a8; --line:#3a3a40; --card:#202024;
+          --blue:#6b9cf5; --blue-soft:#1f2a40; --orange:#f39a55; --orange-soft:#3a2a1d; --green:#3fc48f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 16px 80px; }
+  header .src { color:var(--muted); font-size:15px; }
+  h1 { font-size:30px; line-height:1.25; margin:0 0 6px; }
+  h2 { font-size:22px; margin:44px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
+  .tldr { background:var(--blue-soft); border-radius:10px; padding:14px 18px; margin:20px 0; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  a.ts { color:var(--blue); font-size:14px; text-decoration:none; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .trap { background:var(--orange-soft); border-left:4px solid var(--orange); padding:10px 14px; border-radius:6px; margin:12px 0; }
+  .flow { font-family:ui-monospace,Menlo,monospace; font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:12px 0; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.hl td { background:var(--blue-soft); }
+  dl.terms dt { font-weight:600; } dl.terms dd { margin:0 0 8px; color:var(--muted); }
+  figure { margin:22px 0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  figure svg { width:100%; height:auto; display:block; }
+  figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  /* diagram parts */
+  .box { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  .box.b { stroke:var(--blue); } .box.g { stroke:var(--green); } .box.o { stroke:var(--orange); }
+  .lbl { fill:var(--fg); font:600 15px system-ui,sans-serif; text-anchor:middle; }
+  .sub { fill:var(--muted); font:13px ui-monospace,Menlo,monospace; text-anchor:middle; }
+  .ttl { fill:var(--fg); font:700 20px system-ui,sans-serif; text-anchor:middle; letter-spacing:.04em; }
+  .w { stroke:var(--muted); stroke-width:2; fill:none; }
+  .w.b { stroke:var(--blue); } .w.o { stroke:var(--orange); }
+  .pulse { fill:var(--blue); filter:drop-shadow(0 0 6px var(--blue)); }
+  @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Random Variables and Their Distributions</h1>
+  <div class="src">Notes on <a href="https://www.youtube.com/watch?v=k2BB0p8byGA">Lecture 8, Statistics 110</a> · 50:24</div>
+</header>
+
+<div class="tldr"><strong>TL;DR</strong><br>
+A binomial can be read as a story, a sum of indicators, or a PMF.<br>
+A distribution is described by its CDF, or by its PMF when the variable is discrete.<br>
+Sampling without replacement gives the hypergeometric, not the binomial.<br>
+When the population is much larger than the sample, the two are close.</div>
+
+<h2>1. Three views of the binomial</h2>
+<ul>
+<li><strong>A family:</strong> Bin(n, p) has parameters n (a positive integer) and p (between 0 and 1). <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=32s">[00:32]</a></li>
+<li><strong>Story:</strong> the number of successes in n independent Bernoulli(p) trials. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=94s">[01:34]</a></li>
+<li><strong>Indicators:</strong> X = X<sub>1</sub> + … + X<sub>n</sub>, where X<sub>j</sub> is 1 if trial j succeeds and 0 otherwise. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=218s">[03:38]</a></li>
+<li><strong>IID:</strong> independent and identically distributed. Here the X<sub>j</sub> are IID Bernoulli(p). <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=344s">[05:44]</a></li>
+<li><strong>PMF:</strong> P(X = k) = C(n, k) p<sup>k</sup> q<sup>n−k</sup>, where q = 1 − p. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=435s">[07:15]</a></li>
+</ul>
+<div class="trap"><strong>The same-distribution trap:</strong> a random variable is not its distribution. Many different variables can share one distribution. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=375s">[06:15]</a></div>
+
+<h2>2. CDF and PMF</h2>
+<ul>
+<li><strong>Events:</strong> "X = 7" is notation for the set of outcomes that get the number 7. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=599s">[09:59]</a></li>
+<li><strong>CDF:</strong> F(x) = P(X ≤ x). It works for any random variable. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=660s">[11:00]</a></li>
+<li><strong>Discrete:</strong> the possible values can be listed, in a finite or endless list. Continuous variables can take any real value in an interval, and hybrids exist. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=817s">[13:37]</a></li>
+<li><strong>PMF:</strong> p<sub>j</sub> = P(X = a<sub>j</sub>) for each listed value a<sub>j</sub>. It is usually easier than the CDF for discrete variables. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=949s">[15:49]</a></li>
+<li><strong>Valid PMF:</strong> every p<sub>j</sub> ≥ 0 and the p<sub>j</sub> add to 1. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=979s">[16:19]</a></li>
+<li><strong>Binomial check:</strong> by the binomial theorem the sum is (p + q)<sup>n</sup> = 1. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1136s">[18:56]</a></li>
+</ul>
+
+<h2>3. Adding two binomials</h2>
+<p>X ~ Bin(n, p) and Y ~ Bin(m, p) are independent. Then X + Y ~ Bin(n + m, p). The same p is required. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1196s">[19:56]</a></p>
+<table>
+<tr><th>Method</th><th>Argument</th><th>Effort</th></tr>
+<tr class="hl"><td>Story ★</td><td>n trials, then m more, so count all successes <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1321s">[22:01]</a></td><td>none</td></tr>
+<tr><td>Indicators</td><td>a sum of n + m IID Bernoulli(p) <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1381s">[23:01]</a></td><td>small</td></tr>
+<tr><td>PMF</td><td>condition on X and use Vandermonde <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1482s">[24:42]</a></td><td>a calculation</td></tr>
+</table>
+<ul>
+<li><strong>Convolution:</strong> P(X + Y = k) = Σ<sub>j=0..k</sub> P(Y = k − j) P(X = j), by the law of total probability and independence. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1542s">[25:42]</a></li>
+<li><strong>Vandermonde:</strong> Σ<sub>j</sub> C(m, k − j) C(n, j) = C(m + n, k), which leaves the Bin(n + m, p) PMF. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1800s">[30:00]</a></li>
+</ul>
+
+<h2>4. When it is not binomial</h2>
+<ul>
+<li><strong>Two conditions:</strong> the trials must be independent and have the same success probability. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1958s">[32:38]</a></li>
+<li><strong>Aces in a hand:</strong> X counts aces in 5 cards from 52, with values 0 to 4. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=1992s">[33:12]</a></li>
+<li><strong>Dependent cards:</strong> an ace dealt early makes later aces less likely. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2178s">[36:18]</a></li>
+<li><strong>Its PMF:</strong> P(X = k) = C(4, k) C(48, 5 − k) / C(52, 5). <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2240s">[37:20]</a></li>
+<li><strong>Same as the elk problem:</strong> aces are the tagged elk and the other 48 cards are untagged. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2333s">[38:53]</a></li>
+</ul>
+<div class="trap"><strong>The list-the-values trap:</strong> write down the possible values first, then check the PMF sums to 1 and covers no impossible value. <span class="flow">list values → write PMF → check the sum</span> <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2115s">[35:15]</a></div>
+
+<h2>5. Hypergeometric</h2>
+<ul>
+<li><strong>Story:</strong> a jar has w white and b black marbles. Draw n without replacement and count the white ones. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2467s">[41:07]</a></li>
+<li><strong>PMF:</strong> P(X = k) = C(w, k) C(b, n − k) / C(w + b, n), for 0 ≤ k ≤ w and 0 ≤ n − k ≤ b. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2561s">[42:41]</a></li>
+<li><strong>Close to binomial:</strong> with a huge jar and a small sample, repeats are very unlikely, so replacement hardly matters. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2716s">[45:16]</a></li>
+<li><strong>Valid PMF:</strong> Vandermonde makes the sum equal 1. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2778s">[46:18]</a></li>
+</ul>
+<figure>
+<svg viewBox="0 0 800 230" role="img" aria-label="With and without replacement">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+<text class="ttl" x="200" y="30">PUT IT BACK</text><text class="ttl" x="600" y="30">KEEP IT OUT</text>
+<rect class="box b" x="110" y="50" width="180" height="50" rx="8"/><text class="lbl" x="200" y="80">Same jar</text>
+<rect class="box o" x="510" y="50" width="180" height="50" rx="8"/><text class="lbl" x="600" y="80">Jar changes</text>
+<path class="w" d="M200 100 V158" marker-end="url(#ah)"/><path class="w" d="M600 100 V158" marker-end="url(#ah)"/>
+<rect class="box b" x="110" y="160" width="180" height="50" rx="8"/><text class="lbl" x="200" y="190">Binomial</text>
+<rect class="box o" x="510" y="160" width="180" height="50" rx="8"/><text class="lbl" x="600" y="190">Hypergeometric</text>
+</svg>
+<figcaption>Replacement is what keeps the draws independent. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2654s">[44:14]</a></figcaption>
+</figure>
+
+<h2>6. What a CDF looks like</h2>
+<ul>
+<li><strong>Shape:</strong> it increases, approaching 0 far to the left and 1 far to the right. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2877s">[47:57]</a></li>
+<li><strong>Discrete:</strong> it is flat between values and jumps at each one, taking the higher value at the jump. <a class="ts" href="https://www.youtube.com/watch?v=k2BB0p8byGA&t=2942s">[49:02]</a></li>
+</ul>
+<figure>
+<svg viewBox="0 0 800 230" role="img" aria-label="Step CDF for values 0, 1, 2">
+<path class="w" d="M80 190 H740"/><path class="w" d="M80 190 V30"/>
+<path class="w b" d="M80 190 H220"/><path class="w b" d="M220 140 H400"/><path class="w b" d="M400 90 H580"/><path class="w b" d="M580 40 H740"/>
+<circle class="pulse" cx="220" cy="140" r="6"/><circle class="pulse" cx="400" cy="90" r="6"/><circle class="pulse" cx="580" cy="40" r="6"/>
+<circle class="box" cx="220" cy="190" r="6"/><circle class="box" cx="400" cy="140" r="6"/><circle class="box" cx="580" cy="90" r="6"/>
+<text class="sub" x="220" y="215">0</text><text class="sub" x="400" y="215">1</text><text class="sub" x="580" y="215">2</text><text class="sub" x="55" y="45">1</text>
+</svg>
+<figcaption>Filled dots give the value at each jump. Note: the step heights are illustrative.</figcaption>
+</figure>
+
+</main>
+</body>
+</html>
