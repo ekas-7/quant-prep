@@ -1,0 +1,36 @@
+<h4>Gambler's ruin</h4>
+<p>A and B bet $1 per independent round until one has nothing. A starts with i dollars out of N and wins each round with probability p. Let q = 1 − p and let pᵢ be the chance that A ends with all N.</p>
+<ul>
+<li>Condition on the first round: pᵢ = p pᵢ₊₁ + q pᵢ₋₁, with p₀ = 0 and p_N = 1.</li>
+<li>Guess pᵢ = xⁱ. The roots are 1 and q/p.</li>
+<li>Unfair game: pᵢ = (1 − (q/p)ⁱ) / (1 − (q/p)ᴺ).</li>
+<li>Fair game: pᵢ = i/N.</li>
+<li>A's chance and B's chance add to 1, so the game goes on forever with probability 0.</li>
+</ul>
+
+<h4>A small edge adds up</h4>
+<p>Here p = 0.49 and both players start with the same amount.</p>
+<table>
+<tr><th>Total N</th><th>Chance A wins</th></tr>
+<tr><td>20</td><td>40%</td></tr>
+<tr><td>100</td><td>12%</td></tr>
+<tr><td>200</td><td>2%</td></tr>
+</table>
+
+<h4>Random variables</h4>
+<ul>
+<li>A random variable is a function from the sample space to the real line.</li>
+<li>The function is fixed. The randomness comes from the experiment.</li>
+<li>"X = 1" is an event: the set of outcomes s with X(s) = 1.</li>
+</ul>
+
+<h4>Bernoulli and binomial</h4>
+<ul>
+<li>Bernoulli(p): X is 1 with probability p and 0 with probability 1 − p.</li>
+<li>Binomial(n, p): the number of successes in n independent Bernoulli(p) trials.</li>
+<li>PMF: P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ for k from 0 to n.</li>
+<li>If X is Bin(n, p), Y is Bin(m, p) and they are independent, then X + Y is Bin(n + m, p).</li>
+</ul>
+
+<h4>Check yourself</h4>
+<p>In a fair game you hold $50 and want to reach $200. What is your chance?</p>
