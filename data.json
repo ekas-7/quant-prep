@@ -638,6 +638,51 @@
         "day-04/gamblers-ruin-notes.html", "day-04/lecture-8-notes.html"
       ],
       "claudeNotes": "day-04/claude.html"
+    },
+    {
+      "day": 5,
+      "date": "2026-12-16",
+      "title": "Poisson and continuous random variables",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 11: The Poisson distribution",
+          "url": "https://www.youtube.com/watch?v=TD1N4hxqMzY",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 12: Discrete vs. continuous, the uniform",
+          "url": "https://www.youtube.com/watch?v=Tci---bVs60",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 reading: continuous random variables (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class05-prep-b.pdf",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 problem set 3 (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_pset03.pdf",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lectures 11 and 12, and make one iPad page: Poisson approximation, PDF vs CDF, the uniform, and universality of the uniform",
+          "done": false
+        },
+        {
+          "title": "Solve problem 4 (raisins in a cereal box) from MIT problem set 3",
+          "done": false
+        },
+        {
+          "title": "C++: draw 1,000,000 values of X = −ln(U)/2 with U uniform on (0,1), and check that the mean is about 0.5 and P(X > 1) is about 0.135",
+          "done": false
+        }
+      ]
     }
   ]
 }
