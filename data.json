@@ -111,9 +111,21 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 1 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-01-probability-and-counting",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Stat 110 lecture 2: Story proofs, axioms of probability",
           "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 2 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-02-story-proofs-axioms-of-probability",
+          "type": "article",
           "paid": false
         },
         {
@@ -132,6 +144,12 @@
           "title": "Stat 110 lecture 3: Birthday problem, inclusion-exclusion, matching problem",
           "url": "https://www.youtube.com/watch?v=LZ5Wergp_PA",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 3 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-03-birthday-problem-properties-of-probability",
+          "type": "article",
           "paid": false
         },
         {
@@ -407,9 +425,21 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 3 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-03-birthday-problem-properties-of-probability",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Stat 110 lecture 4: Conditional probability",
           "url": "https://www.youtube.com/watch?v=P7NE4WF8j-Q",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 4 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-04-conditional-probability",
+          "type": "article",
           "paid": false
         },
         {
@@ -547,9 +577,21 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 5 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-05-conditioning-continued-law-of-total-probability",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Stat 110 lecture 6: Monty Hall, Simpson’s paradox",
           "url": "https://www.youtube.com/watch?v=fDcjhAKuhqQ",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 6 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-06-monty-hall-simpsons-paradox",
+          "type": "article",
           "paid": false
         },
         {
@@ -596,9 +638,21 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 7 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-07-gamblers-ruin-and-random-variables",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Stat 110 lecture 8: Random variables and their distributions",
           "url": "https://www.youtube.com/watch?v=k2BB0p8byGA",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 8 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-08-random-variables-and-their-distributions",
+          "type": "article",
           "paid": false
         },
         {
@@ -635,12 +689,55 @@
         }
       ],
       "notes": [
-        "day-04/gamblers-ruin-notes.html", "day-04/lecture-8-notes.html"
+        "day-04/gamblers-ruin-notes.html",
+        "day-04/lecture-8-notes.html"
       ],
       "claudeNotes": "day-04/claude.html"
     },
     {
       "day": 5,
+      "date": "2026-12-18",
+      "title": "Expectation and linearity (lecture 9)",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 9: Expectation, indicator random variables, linearity (Harvard)",
+          "url": "https://www.youtube.com/watch?v=LX2q356N2rU",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 9 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-09-expectation-indicator-random-variables-linearity",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "Expectation, variance and linearity note (The Quant Prep)",
+          "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/04-Expectation-Variance-and-Linearity.md",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lecture 9 and make iPad notes: CDF, expectation of the binomial, linearity",
+          "done": false
+        },
+        {
+          "title": "Redo the aces-in-a-5-card-hand variance from the note without looking",
+          "done": false
+        },
+        {
+          "title": "Expected number of fixed points in a random permutation, by indicators",
+          "done": false
+        }
+      ],
+      "notes": [
+        "day-05/lecture-9-notes.pdf"
+      ]
+    },
+    {
+      "day": 10,
       "date": "2026-12-16",
       "title": "Poisson and continuous random variables",
       "resources": [
@@ -651,9 +748,21 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 11 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-11-the-poisson-distribution",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Stat 110 lecture 12: Discrete vs. continuous, the uniform",
           "url": "https://www.youtube.com/watch?v=Tci---bVs60",
           "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 12 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-12-discrete-vs-continuous-the-uniform",
+          "type": "article",
           "paid": false
         },
         {
