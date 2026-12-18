@@ -697,7 +697,7 @@
     {
       "day": 5,
       "date": "2026-12-18",
-      "title": "Expectation and linearity (lecture 9)",
+      "title": "Expectation and linearity (lectures 9 and 10)",
       "resources": [
         {
           "title": "Stat 110 lecture 9: Expectation, indicator random variables, linearity (Harvard)",
@@ -712,6 +712,18 @@
           "paid": false
         },
         {
+          "title": "Stat 110 lecture 10: Expectation continued (Harvard)",
+          "url": "https://www.youtube.com/watch?v=P1fSFvhPf7Q",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 10 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-10-expectation-continued",
+          "type": "article",
+          "paid": false
+        },
+        {
           "title": "Expectation, variance and linearity note (The Quant Prep)",
           "url": "https://github.com/shreejitverma/The-Quant-Prep/blob/main/01-Probability/04-Expectation-Variance-and-Linearity.md",
           "type": "article",
@@ -720,7 +732,7 @@
       ],
       "tasks": [
         {
-          "title": "Watch Stat 110 lecture 9 and make iPad notes: CDF, expectation of the binomial, linearity",
+          "title": "Watch Stat 110 lectures 9 and 10 and make iPad notes: CDF, expectation of the binomial, linearity, geometric expectation",
           "done": false
         },
         {
