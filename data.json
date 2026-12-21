@@ -804,6 +804,57 @@
           "done": false
         }
       ]
+    },
+    {
+      "day": 7,
+      "date": "2026-12-21",
+      "title": "The normal distribution, location-scale and LOTUS",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 13: Normal distribution (Harvard)",
+          "url": "https://www.youtube.com/watch?v=72QjzHnYvL0",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 13 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-13-normal-distribution",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 14: Location, scale, and LOTUS (Harvard)",
+          "url": "https://www.youtube.com/watch?v=9vp1Ll2NpRw",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 14 written notes (text version)",
+          "url": "https://stat110-notes.pages.dev/lecture-14-location-scale-and-lotus",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 18.05 reading: expectation and variance of continuous random variables (PDF)",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class06-prep-a.pdf",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lectures 13 and 14, and make one iPad page: the standard normal, Φ, standardizing, the 68-95-99.7 rule, LOTUS",
+          "done": false
+        },
+        {
+          "title": "Redo the variance of the Poisson and of the binomial with LOTUS, without looking",
+          "done": false
+        },
+        {
+          "title": "C++: draw 1,000,000 standard normals (std::normal_distribution) and check P(|Z|<1), P(|Z|<2), P(|Z|<3) against 0.683, 0.954, 0.997",
+          "done": false
+        }
+      ]
     }
   ]
 }
