@@ -916,6 +916,63 @@
           "done": false
         }
       ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-24",
+      "title": "Finance: fixed-income securities (MIT 15.401 lecture 3)",
+      "resources": [
+        {
+          "title": "MIT 15.401 lecture 3: Fixed-income securities (four video parts and slides)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 fixed-income securities, part I (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-i-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 fixed-income securities, part II (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-ii-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 fixed-income securities, part III (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-iii-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 fixed-income securities, part IV (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-iv-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 problem sets with solutions",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/problem-sets/",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch MIT 15.401 lecture 3",
+          "done": false
+        },
+        {
+          "title": "Make one iPad page: bond price, coupon, yield to maturity, duration, the price-yield relation",
+          "done": false
+        },
+        {
+          "title": "Code (C++ or Python): price a coupon bond from its yield, and solve yield from price by bisection",
+          "done": false
+        }
+      ]
     }
   ]
 }
