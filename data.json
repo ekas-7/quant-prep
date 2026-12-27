@@ -961,8 +961,8 @@
       ],
       "tasks": [
         {
-          "title": "Watch MIT 15.401 lecture 3 (parts I and II covered, parts III and IV left)",
-          "done": false
+          "title": "Watch MIT 15.401 lecture 3",
+          "done": true
         },
         {
           "title": "Make one iPad page: bond price, coupon, yield to maturity, duration, the price-yield relation",
@@ -970,6 +970,51 @@
         },
         {
           "title": "Code (C++ or Python): price a coupon bond from its yield, and solve yield from price by bisection",
+          "done": false
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-27",
+      "title": "Finance: arbitrage, duration and credit risk (MIT 15.401)",
+      "resources": [
+        {
+          "title": "MIT 15.401 fixed-income securities, part III (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-iii-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 fixed-income securities, part IV (video)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/part-iv-of-fixed-income-securities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Duration (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bond_duration",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 problem sets with solutions (PDF)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_problem_sets/",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch parts III and IV, and make one iPad page: law of one price, duration, convexity, the two-bond tranche example",
+          "done": true
+        },
+        {
+          "title": "Code (C++ or Python): problem 39 from the fixed-income problem set (10-year bond, duration against convexity)",
+          "done": true
+        },
+        {
+          "title": "Optional: problem 17, spot and forward rates from three coupon bonds",
           "done": false
         }
       ]
