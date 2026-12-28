@@ -1018,6 +1018,45 @@
           "done": false
         }
       ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-29",
+      "title": "Finance: equities and the dividend discount model (MIT 15.401)",
+      "resources": [
+        {
+          "title": "MIT 15.401 equities lecture (video, covers slides 1–9)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/equities/",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 equities slides 1–23 (PDF)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_lec07/",
+          "type": "article",
+          "paid": false
+        },
+        {
+          "title": "MIT 15.401 problem sets with solutions (PDF)",
+          "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_problem_sets/",
+          "type": "article",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch the equities lecture, then read slides 10–23 (not in the video)",
+          "done": false
+        },
+        {
+          "title": "Make one iPad page: dividend discount model, Gordon growth, r = D/P + g, g = ROE × plowback, price = EPS/r + PVGO",
+          "done": false
+        },
+        {
+          "title": "Solve problem 12 from the common stock problem set (stocks Q, R and S)",
+          "done": false
+        }
+      ]
     }
   ]
 }
