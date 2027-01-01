@@ -1057,6 +1057,37 @@
           "done": false
         }
       ]
+    },
+    {
+      "day": 12,
+      "date": "2027-01-02",
+      "title": "Exponential distribution and moment generating functions (Stat 110 lectures 15–17)",
+      "resources": [
+        {
+          "title": "Stat 110 lecture 15: Midterm review",
+          "url": "https://www.youtube.com/watch?v=yFRZf81sB5k",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 16: Exponential distribution",
+          "url": "https://www.youtube.com/watch?v=bM6nFDjvEns",
+          "type": "video",
+          "paid": false
+        },
+        {
+          "title": "Stat 110 lecture 17: Moment generating functions",
+          "url": "https://www.youtube.com/watch?v=N8O6zd6vTZ8",
+          "type": "video",
+          "paid": false
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Watch Stat 110 lectures 15, 16 and 17",
+          "done": true
+        }
+      ]
     }
   ]
 }
